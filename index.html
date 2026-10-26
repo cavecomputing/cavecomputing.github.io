@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cavecomputing</title>
-  <meta name="description" content="Small self-hosted apps (Cozy for AI roleplay, Imgy for images, Binny for files, Campfire for comics), the NanoBear system prompts, and V2 character cards. Projects by GrizzyBurr.">
+  <meta name="description" content="Small single-user apps (Cozy for AI roleplay, Imgy for images, Binny for files, Campfire for comics, Dovetail for text), the NanoBear system prompts, the Eldritch Text Corpus, and V2 character cards. Projects by GrizzyBurr.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="assets/favicon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="cavecomputing — projects by GrizzyBurr">
-  <meta property="og:description" content="Cozy, Imgy, Binny, Campfire, the NanoBear system prompts, and V2 character cards.">
+  <meta property="og:description" content="Cozy, Imgy, Binny, Campfire, Dovetail, the NanoBear system prompts, and V2 character cards.">
   <meta property="og:image" content="assets/cover-web.jpg">
 
   <!-- Avoid a flash of the wrong theme: apply the stored choice before first paint. -->
@@ -276,6 +276,7 @@
       font-size: 0.75rem;
     }
 
+
     /* ==========================================================================
        5. Header
        ========================================================================== */
@@ -429,6 +430,7 @@
     [data-theme="light"] .theme-toggle .icon--sun  { display: none; }
     [data-theme="light"] .theme-toggle .icon--moon { display: block; }
 
+
     /* ==========================================================================
        7. Empty-state placeholder (WIP sections)
        ========================================================================== */
@@ -452,189 +454,6 @@
 
     .placeholder .prose { max-width: 34rem; }
 
-    /* ==========================================================================
-       8. Featured project
-       ========================================================================== */
-
-    .featured {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    /* Top strip: icon + name/tagline on the left, stack tags on the right. */
-    .featured__banner {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      padding-bottom: var(--space-3);
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* No border or backing plate: every logo carries its own rounded tile, and
-       a plate behind them only shows as a ring at the corners. */
-    .featured__art {
-      width: 64px;
-      height: 64px;
-      flex: none;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-card);
-      object-fit: cover;
-    }
-
-    .featured__heading { display: flex; flex-direction: column; gap: 0.15rem; }
-
-    .featured__tagline {
-      color: var(--accent-alt);
-      font-family: var(--font-mono);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    .featured__tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-1);
-    }
-
-    /* Top-aligned, not centred: Cozy's 64px icon makes its banner taller than
-       the others, and the button should sit at the same height in all three. */
-    .featured__banner .btn { flex: none; margin-left: auto; align-self: flex-start; }
-
-    /* Pitch column and feature panel share a row so neither leaves a dead edge. */
-    .featured__body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-      gap: var(--space-4);
-    }
-
-    .featured__pitch {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: var(--space-3);
-    }
-    /* Tags sit at the bottom of the column, matching the NanoBear variants. */
-    .featured__pitch .featured__tags { margin-top: auto; }
-    /* Lede type: the featured card's intro should outweigh the smaller project cards. */
-    .featured__pitch .prose {
-      margin: 0;
-      color: var(--fg);
-      font-size: 0.9375rem;
-      line-height: 1.75;
-    }
-
-    .featured__grid {
-      display: grid;
-      align-content: space-between;
-      gap: var(--space-2);
-      padding: var(--space-3);
-      background: color-mix(in srgb, var(--bg-inset) 50%, transparent);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-    }
-
-    /* Terminal-style quick start under the pitch copy. */
-    .quickstart {
-      width: 100%;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .quickstart__head {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: 0.15rem var(--space-3);
-      background: var(--bg-inset);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .quickstart__label { color: var(--accent); font-weight: 600; }
-    .quickstart__note { margin-left: auto; color: var(--fg-subtle); }
-
-    /* Borderless: horizontal padding would inset the label past the header's own
-       padding, so "COPY" would not line up with "QUICK START" on the other side. */
-    .quickstart__copy {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35em;
-      flex: none;
-      padding: 0.45rem 0;
-      background: transparent;
-      border: 0;
-      color: var(--fg-muted);
-      font: inherit;
-      letter-spacing: inherit;
-      text-transform: inherit;
-      cursor: pointer;
-      transition: color var(--transition);
-    }
-    /* Give the small label a hit area worth tapping without moving the label. */
-    .quickstart__copy::after {
-      content: "";
-      position: absolute;
-      inset: -0.5rem -0.4rem;
-    }
-    .quickstart__copy:hover { color: var(--accent); }
-    .quickstart__copy:active { color: var(--accent-warm); }
-    .quickstart__copy .icon { width: 0.85rem; height: 0.85rem; }
-    .quickstart__copy .icon--done { display: none; }
-    .quickstart__copy.is-copied { color: var(--accent-alt); }
-    .quickstart__copy.is-copied .icon--copy { display: none; }
-    .quickstart__copy.is-copied .icon--done { display: block; }
-
-    .quickstart__code {
-      margin: 0;
-      padding: var(--space-2) var(--space-3);
-      overflow-x: auto;
-      color: var(--fg);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      line-height: 1.85;
-    }
-    /* The prompt is a pseudo-element so it stays out of copied text. */
-    .quickstart__code span { display: block; white-space: pre; }
-    .quickstart__code span::before {
-      content: "$ ";
-      color: var(--accent-alt);
-    }
-    .quickstart__code i { color: var(--fg-subtle); font-style: normal; }
-
-    .feature {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.1rem var(--space-2);
-    }
-    .feature + .feature {
-      padding-top: var(--space-2);
-      border-top: 1px solid var(--border-soft);
-    }
-    .feature .icon {
-      grid-row: span 2;
-      align-self: center;
-      width: 1.25rem;
-      height: 1.25rem;
-      color: var(--accent-aqua);
-    }
-    .feature:nth-child(2) .icon { color: var(--accent-cool); }
-    .feature:nth-child(3) .icon { color: var(--accent-rose); }
-    .feature:nth-child(4) .icon { color: var(--accent-warm); }
-    .feature__name {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 600;
-    }
-    .feature__desc { color: var(--fg-muted); font-size: 0.8125rem; line-height: 1.45; }
-    .feature__desc code { color: var(--fg); font-family: var(--font-mono); font-size: 0.9em; }
 
     /* ==========================================================================
        8b. Character gallery
@@ -793,195 +612,157 @@
     .colophon__right { display: flex; align-items: center; gap: 0.4em; font-family: var(--font-mono); }
     .colophon__right .icon { color: var(--accent-warm); }
 
+
     /* ==========================================================================
-       11. Responsive
+       12. Homepage layout — the page fills the window on one surface
        ========================================================================== */
 
-    @media (max-width: 900px) {
-      .featured__banner { flex-wrap: wrap; }
-      .featured__heading { flex: 1 1 10rem; min-width: 0; }
+    body { padding: 0; background: var(--bg-surface); }
+
+    .shell {
+      max-width: none;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
+    .shell__body {
+      width: 100%;
+      max-width: var(--shell-width);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-3) var(--space-4);
+      gap: var(--space-5);
+    }
+
+    /* Top bar: the design system's numbers (56px, 16/12px in, 6px gaps). */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 56px;
+      padding: 0 12px 0 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .topbar__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .topbar__nav a {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    .topbar__nav a:hover { background: var(--border); color: var(--fg); }
+    .topbar__end { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+    /* Icon-only buttons in the bar: 36px, no fill until hovered. */
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
+      color: var(--fg-muted);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .icon-btn:hover { background: var(--border); color: var(--fg); }
+    .icon-btn .icon { width: 20px; height: 20px; }
+    .theme-toggle { width: 36px; height: 36px; background: none; border: 0; }
+    .theme-toggle:hover { background: var(--border); color: var(--fg); }
+    .theme-toggle .icon { width: 20px; height: 20px; }
+
+    /* Hero: edge to edge; the plate stays on the content column. */
+    .hero { aspect-ratio: 3 / 1; max-height: 480px; justify-content: flex-end; }
+    .hero__foot {
+      width: 100%;
+      max-width: var(--shell-width);
+      margin: 0 auto;
+      padding: 0 var(--space-3) 28px;
+    }
+
+    /* Project rows: one card, one row per project. */
+    .app-list { padding: 0 var(--space-4); }
+    .app-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto auto;
+      gap: var(--space-3);
+      align-items: center;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+    .app-row:first-child { border-top: 0; }
+    .app-row__art {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-card);
+      object-fit: cover;
+    }
+    .app-row__text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .app-row__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); }
+    .app-row__name { font-size: 1rem; }
+    .app-row__tagline {
+      color: var(--accent-alt);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .app-row .prose { line-height: 1.55; }
+    .app-row__tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-1);
+      max-width: 200px;
+    }
+    .app-row .btn { flex: none; }
+    .btn--ghost { border-color: var(--border); background: var(--bg-inset); color: var(--fg); }
+    .btn--ghost:hover { border-color: var(--fg-subtle); }
+
+    .colophon { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.75rem; }
+    .colophon__right .icon { color: var(--accent-alt); }
+
+    /* ==========================================================================
+       13. Responsive
+       ========================================================================== */
 
     @media (max-width: 760px) {
-      .featured__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-      .hero { aspect-ratio: 2 / 1; }
+      .hero { aspect-ratio: auto; min-height: 340px; }
+      .hero__title { font-size: 1.9rem; }
+      .shell__body { padding: var(--space-4) var(--space-3); gap: var(--space-4); }
+      .app-row { grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
+      .app-row__tags { grid-column: 2; justify-content: flex-start; max-width: none; }
+      .app-row .btn { grid-column: 2; justify-self: start; }
+      .decor-mushrooms { display: none; }
+      .placeholder { padding-right: var(--space-4); }
     }
-
     @media (max-width: 620px) {
-      body { padding: var(--space-2); }
-      .shell__body { padding: var(--space-3); gap: var(--space-3); }
-      .hero { aspect-ratio: 3 / 2; min-height: 260px; }
-      .hero__bar { padding: var(--space-3); }
-
-      /* Qualifier becomes a subtitle line rather than wrapping mid-phrase. */
+      .topbar { height: 52px; padding-left: 8px; }
+      .topbar__nav a { padding: 0 8px; }
+      .icon-btn, .theme-toggle { width: 44px; height: 44px; }
       .section-title { flex-wrap: wrap; row-gap: 0.1rem; }
       .section-title__sub { flex-basis: 100%; }
       .section-title__sub::before { content: none; }
-      .hero__foot { flex-direction: column; align-items: flex-start; gap: var(--space-2);
-                    padding: 0 var(--space-3) var(--space-3); }
-
-      /* Keep the icon beside the name; push the button onto its own full line. */
-      .featured__heading { flex: 1 1 8rem; min-width: 0; }
-      .featured__banner .btn {
-        flex-basis: 100%;
-        margin-left: 0;
-        justify-content: center;
-      }
-
-      .placeholder { padding-right: var(--space-4); }
-      .decor-mushrooms { display: none; }
-    }
-
-    /* ==========================================================================
-       Redesign additions — projects-first layout
-       ========================================================================== */
-
-    /* One card holding both NanoBear prompts, split down the middle. */
-    .nanobear {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-
-    .variants {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-4);
-    }
-
-    .variant {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-    /* The rule that separates the two halves — deliberately stronger than the
-       card borders, since telling the two prompts apart is the whole point. */
-    .variant + .variant {
-      padding-left: var(--space-4);
-      border-left: 1px solid color-mix(in srgb, var(--fg-subtle) 45%, transparent);
-    }
-    .variant .prose { flex: 1; }
-
-    .variant__head {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .variant__head .icon { color: var(--accent-cool); }
-    .variant:nth-child(2) .variant__head .icon { color: var(--accent-rose); }
-
-    .variant__name { font-size: 1.05rem; margin: 0; }
-
-    .variant__tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      list-style: none;
-    }
-
-    /* Shared foot: the licence and the one repo link cover both prompts. */
-    .variants__foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      padding-top: var(--space-3);
-      border-top: 1px solid var(--border);
-    }
-
-    /* At-a-glance facts about a prompt — what it narrates, how long, where it runs. */
-    .spec {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.3rem var(--space-3);
-      margin: 0;
-      padding: var(--space-2) var(--space-3);
-      background: color-mix(in srgb, var(--bg-inset) 50%, transparent);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-sm);
-    }
-    .spec dt {
-      color: var(--fg-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .spec dd {
-      margin: 0;
-      color: var(--fg-muted);
-      font-size: 0.8125rem;
-      line-height: 1.5;
-    }
-    .spec code {
-      color: var(--fg);
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-    }
-
-    /* Label above value reads better than a squeezed two-column pair on phones.
-       Must follow the .spec rules above to win on equal specificity. */
-    @media (max-width: 620px) {
-      .spec { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .spec dt { margin-top: 0.5rem; }
-      .spec dt:first-of-type { margin-top: 0; }
-
-      /* Match the Cozy card: a full-width tap target on phones. */
-      .variants__foot { flex-direction: column; align-items: stretch; }
-    }
-
-    /* Stacked: the divider moves from the side to the top. Placed after the
-       .variants rules above so it wins on equal specificity. */
-    @media (max-width: 760px) {
-      .variants { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-      .variant + .variant {
-        padding-left: 0;
-        padding-top: var(--space-3);
-        border-left: 0;
-        border-top: 1px solid color-mix(in srgb, var(--fg-subtle) 45%, transparent);
-      }
-    }
-
-    /* The "needs git + uv" hint is the first thing to go when the quick-start
-       header runs out of room — the copy button matters more. */
-    @media (max-width: 520px) {
-      .quickstart__note { display: none; }
-      .quickstart__copy { margin-left: auto; }
-    }
-
-    @media (max-width: 400px) {
-      .hero__bar { padding: var(--space-2) var(--space-3); }
-    }
-
-    /* ==========================================================================
-       Eldritch Text Corpus — the same featured shell as Cozy, but a single
-       column: there is no feature panel to sit beside the pitch.
-       ========================================================================== */
-
-    .corpus__body {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-3);
-      max-width: 48rem;
-    }
-
-    /* Lede type, matching the Cozy pitch column. */
-    .corpus__body .prose {
-      color: var(--fg);
-      font-size: 0.9375rem;
-      line-height: 1.75;
+      .hero__foot { padding-bottom: var(--space-3); }
     }
   </style>
 </head>
-
 <body>
-
-  <!-- ==========================================================================
-       Icon sprite — add new glyphs here, reference with <use href="#icon-name">
-       ========================================================================== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-bear" viewBox="0 0 24 24">
@@ -1086,6 +867,10 @@
         <path d="m4 12.5 5 5 11-11"/>
       </symbol>
 
+      <symbol id="i-box2" viewBox="0 0 24 24">
+        <path d="M21 8 12 3 3 8v8l9 5 9-5Z"/>
+        <path d="m3 8 9 5 9-5M12 13v8"/>
+      </symbol>
       <symbol id="i-sun" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
@@ -1110,21 +895,34 @@
   <div class="shell">
 
     <!-- ====================================================================
-         Hero — cover art with the header controls laid over it
+         Top bar — section nav, theme toggle, GitHub
          ==================================================================== -->
-    <header class="hero">
-      <img class="hero__art" src="assets/cover-web.jpg" width="2000" height="1125"
-           fetchpriority="high"
-           alt="A bear in a red flannel shirt dozing on a mossy log in a pine forest">
-
-      <div class="hero__bar">
+    <header class="topbar">
+      <nav class="topbar__nav" aria-label="Sections">
+        <a href="#apps">Apps</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#characters">Characters</a>
+      </nav>
+      <div class="topbar__end">
         <button class="theme-toggle" type="button" id="theme-toggle"
                 aria-label="Switch between light and dark theme">
           <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
+        <a class="icon-btn" href="https://github.com/cavecomputing"
+           target="_blank" rel="noopener" aria-label="cavecomputing on GitHub">
+          <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
       </div>
+    </header>
 
+    <!-- ====================================================================
+         Hero — the cover art carries the wordmark
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <img class="hero__art" src="assets/cover-web.jpg" width="2000" height="1125"
+           fetchpriority="high"
+           alt="A bear in a red flannel shirt dozing on a mossy log in a pine forest">
       <div class="hero__foot">
         <div class="hero__plate">
           <h1 class="hero__title">cave<b>computing</b></h1>
@@ -1133,397 +931,152 @@
           </p>
         </div>
       </div>
-    </header>
+    </section>
 
     <div class="shell__body">
+
       <!-- ==================================================================
-           Cozy
+           Apps
            ================================================================== -->
-      <section id="projects">
+      <section id="apps">
         <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg>
-          Cozy <span class="section-title__sub">LLM Roleplay Frontend</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-box2"/></svg>
+          Apps <span class="section-title__sub">Single-user, on your own machine</span>
         </h2>
-
-        <div class="card featured">
-          <div class="featured__banner">
-            <img class="featured__art" src="assets/cozy.svg" alt="Cozy app icon">
-            <div class="featured__heading">
-              <p class="featured__tagline">
-                A cozy app for AI roleplay with a little Discord inspiration&nbsp;✨
-              </p>
+        <ul class="card app-list">
+        <li class="app-row">
+          <img class="app-row__art" src="assets/cozy.svg" alt="Cozy app icon">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">Cozy</h3>
+              <span class="app-row__tagline">LLM roleplay frontend</span>
             </div>
-            <a class="btn btn--primary" href="https://github.com/cavecomputing/cozy"
-               target="_blank" rel="noopener" aria-label="View on GitHub: Cozy">
-              <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
+            <p class="prose">AI roleplay with a little Discord inspiration. Character card V2, personas, lorebooks, prompt presets, any OpenAI-style model.</p>
           </div>
-
-          <div class="featured__body">
-            <div class="featured__pitch">
-              <p class="prose">
-                Cozy is an app for AI roleplay. Character card V2 compatible.
-                Personas, lorebooks, prompt presets, etc. All running on your
-                own machine and designed to be simple to use.
-              </p>
-              <div class="quickstart">
-                <div class="quickstart__head">
-                  <span class="quickstart__label">Quick start</span>
-                  <span class="quickstart__note">needs git + uv</span>
-                  <button class="quickstart__copy" type="button">
-                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"/></svg>
-                    <svg class="icon icon--done" aria-hidden="true"><use href="#i-check"/></svg>
-                    <span class="quickstart__copy-label">Copy</span>
-                  </button>
-                </div>
-                <pre class="quickstart__code"><span>git clone https://github.com/cavecomputing/cozy.git</span><span>cd cozy &amp;&amp; uv sync</span><span>uv run app.py <i># then open localhost:5000</i></span></pre>
-              </div>
-
-              <ul class="featured__tags">
-                <li class="tag">Python</li>
-                <li class="tag">Flask</li>
-                <li class="tag">Apache-2.0</li>
-              </ul>
+          <ul class="app-row__tags">
+            <li class="tag">Python</li>
+            <li class="tag">Flask</li>
+            <li class="tag">Apache-2.0</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/cozy"
+             target="_blank" rel="noopener" aria-label="View on GitHub: Cozy">GitHub</a>
+        </li>
+        <li class="app-row">
+          <img class="app-row__art" src="assets/imgy.svg" alt="Imgy app icon">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">Imgy</h3>
+              <span class="app-row__tagline">Image and video organizer</span>
             </div>
-
-            <ul class="featured__grid">
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-                <span class="feature__name">Self-hosted</span>
-                <span class="feature__desc">Chats, keys, and characters stay on your machine.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-                <span class="feature__name">V2 character cards</span>
-                <span class="feature__desc">Drop-in SillyTavern compatibility.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
-                <span class="feature__name">Personas &amp; lorebooks</span>
-                <span class="feature__desc">Prompt presets, themes, auto summaries.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
-                <span class="feature__name">Bring your own model</span>
-                <span class="feature__desc">Any OpenAI-style endpoint, local or remote.</span>
-              </li>
-            </ul>
+            <p class="prose">Tag, search, favorite, group, and rename a big folder of pictures and clips from the browser. Your files stay ordinary files.</p>
           </div>
-        </div>
+          <ul class="app-row__tags">
+            <li class="tag">Python</li>
+            <li class="tag">Flask</li>
+            <li class="tag">Docker</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/imgy"
+             target="_blank" rel="noopener" aria-label="View on GitHub: Imgy">GitHub</a>
+        </li>
+        <li class="app-row">
+          <img class="app-row__art" src="assets/binny.svg" alt="Binny app icon">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">Binny</h3>
+              <span class="app-row__tagline">Self-hosted file host</span>
+            </div>
+            <p class="prose">A file explorer in the browser for one person's files: folders, uploads, searchable tags, a trash with restore, one password.</p>
+          </div>
+          <ul class="app-row__tags">
+            <li class="tag">Python</li>
+            <li class="tag">Flask</li>
+            <li class="tag">Docker</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/binny"
+             target="_blank" rel="noopener" aria-label="View on GitHub: Binny">GitHub</a>
+        </li>
+        <li class="app-row">
+          <img class="app-row__art" src="assets/campfire.svg" alt="Campfire app icon">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">Campfire</h3>
+              <span class="app-row__tagline">Comic reader</span>
+            </div>
+            <p class="prose">Drop in CBZ, CBR, PDF or folders of images and it builds a library with covers and series, then gets out of the way while you read.</p>
+          </div>
+          <ul class="app-row__tags">
+            <li class="tag">Python</li>
+            <li class="tag">Flask</li>
+            <li class="tag">Vite</li>
+            <li class="tag">MIT</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/campfire"
+             target="_blank" rel="noopener" aria-label="View on GitHub: Campfire">GitHub</a>
+        </li>
+        <li class="app-row">
+          <img class="app-row__art" src="assets/dovetail.svg" alt="Dovetail app icon">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">Dovetail</h3>
+              <span class="app-row__tagline">Plain-text editor and scratchpad</span>
+            </div>
+            <p class="prose">A fast, quiet desktop editor for notes and config files. Everything saves itself as you type, with an optional assistant pane that suggests edits for you to accept or reject.</p>
+          </div>
+          <ul class="app-row__tags">
+            <li class="tag">Rust</li>
+            <li class="tag">Desktop</li>
+            <li class="tag">MIT</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/text"
+             target="_blank" rel="noopener" aria-label="View on GitHub: Dovetail">GitHub</a>
+        </li>
+        </ul>
       </section>
 
       <!-- ==================================================================
-           Imgy
+           Prompts and data
            ================================================================== -->
-      <section id="imgy">
+      <section id="prompts">
         <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
-          Imgy <span class="section-title__sub">Image &amp; Video Organizer</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          Prompts and data <span class="section-title__sub">For the models themselves</span>
         </h2>
-
-        <div class="card featured">
-          <div class="featured__banner">
-            <img class="featured__art" src="assets/imgy.svg" alt="Imgy app icon">
-            <div class="featured__heading">
-              <p class="featured__tagline">
-                A local-first image and video organizer&nbsp;🖼️
-              </p>
+        <ul class="card app-list">
+        <li class="app-row">
+          <img class="app-row__art" src="assets/nanobear.png" alt="NanoBear logo">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">NanoBear</h3>
+              <span class="app-row__tagline">System prompts</span>
             </div>
-            <a class="btn btn--primary" href="https://github.com/cavecomputing/imgy"
-               target="_blank" rel="noopener" aria-label="View on GitHub: Imgy">
-              <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
+            <p class="prose">Two prompts: NanoBear plays the scene, with characters who act on their own goals and only know what they have seen. NanoBear Author writes the whole scene for you to read instead.</p>
           </div>
-
-          <div class="featured__body">
-            <div class="featured__pitch">
-              <p class="prose">
-                Imgy sorts out a big folder of pictures and clips. Tag, search, favorite,
-                group, and rename from the browser with a tiny tag syntax that keeps
-                your hands on the keyboard. Your files stay ordinary files in a folder,
-                and Imgy only remembers the tags.
-              </p>
-              <div class="quickstart">
-                <div class="quickstart__head">
-                  <span class="quickstart__label">Quick start</span>
-                  <span class="quickstart__note">needs git + uv + ffmpeg</span>
-                  <button class="quickstart__copy" type="button">
-                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"/></svg>
-                    <svg class="icon icon--done" aria-hidden="true"><use href="#i-check"/></svg>
-                    <span class="quickstart__copy-label">Copy</span>
-                  </button>
-                </div>
-                <pre class="quickstart__code"><span>git clone https://github.com/cavecomputing/imgy.git</span><span>cd imgy &amp;&amp; uv sync</span><span>uv run app.py <i># then open localhost:5000</i></span></pre>
-              </div>
-
-              <ul class="featured__tags">
-                <li class="tag">Python</li>
-                <li class="tag">Flask</li>
-                <li class="tag">Docker</li>
-              </ul>
+          <ul class="app-row__tags">
+            <li class="tag">Roleplay</li>
+            <li class="tag">Story</li>
+            <li class="tag">CC BY 4.0</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/nanobear"
+             target="_blank" rel="noopener" aria-label="View on GitHub: NanoBear">GitHub</a>
+        </li>
+        <li class="app-row">
+          <img class="app-row__art" src="assets/eldritch.png" alt="Eldritch Text Corpus logo">
+          <div class="app-row__text">
+            <div class="app-row__head">
+              <h3 class="app-row__name">Eldritch Text Corpus</h3>
+              <span class="app-row__tagline">Training dataset</span>
             </div>
-
-            <ul class="featured__grid">
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>
-                <span class="feature__name">Tag expressions</span>
-                <span class="feature__desc"><code>+new</code>, <code>-old</code>, <code>old&gt;new</code> in the editor or filter bar.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
-                <span class="feature__name">Lightbox</span>
-                <span class="feature__desc">Zoom, pan, pinch, and swipe; plays common video formats.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
-                <span class="feature__name">Optional auto-tagging</span>
-                <span class="feature__desc">Point it at any OpenAI-style vision model.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>
-                <span class="feature__name">Firefox extension</span>
-                <span class="feature__desc">Right-click an image on the web and send it in, tagged.</span>
-              </li>
-            </ul>
+            <p class="prose">Public-domain horror, pruned down to the parts worth training on. Lovecraft, Blackwood, and the company they keep, with the rambling cut so a model learns voice and atmosphere.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Binny
-           ================================================================== -->
-      <section id="binny">
-        <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
-          Binny <span class="section-title__sub">Self-Hosted File Host</span>
-        </h2>
-
-        <div class="card featured">
-          <div class="featured__banner">
-            <img class="featured__art" src="assets/binny.svg" alt="Binny app icon">
-            <div class="featured__heading">
-              <p class="featured__tagline">
-                A small file host for your own network&nbsp;🗂️
-              </p>
-            </div>
-            <a class="btn btn--primary" href="https://github.com/cavecomputing/binny"
-               target="_blank" rel="noopener" aria-label="View on GitHub: Binny">
-              <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
-          </div>
-
-          <div class="featured__body">
-            <div class="featured__pitch">
-              <p class="prose">
-                Binny is a file explorer in the browser for one person's files: folders,
-                uploads and downloads, tags you can search by, and a trash. Your files
-                stay ordinary files that any file manager can open, and Binny only
-                remembers the tags and what's in the trash.
-              </p>
-              <div class="quickstart">
-                <div class="quickstart__head">
-                  <span class="quickstart__label">Quick start</span>
-                  <span class="quickstart__note">needs git + uv</span>
-                  <button class="quickstart__copy" type="button">
-                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"/></svg>
-                    <svg class="icon icon--done" aria-hidden="true"><use href="#i-check"/></svg>
-                    <span class="quickstart__copy-label">Copy</span>
-                  </button>
-                </div>
-                <pre class="quickstart__code"><span>git clone https://github.com/cavecomputing/binny.git</span><span>cd binny &amp;&amp; uv sync</span><span>BINNY_PASSWORD=pick-one uv run app.py</span></pre>
-              </div>
-
-              <ul class="featured__tags">
-                <li class="tag">Python</li>
-                <li class="tag">Flask</li>
-                <li class="tag">Docker</li>
-              </ul>
-            </div>
-
-            <ul class="featured__grid">
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>
-                <span class="feature__name">Tags &amp; search</span>
-                <span class="feature__desc">Imgy&rsquo;s tag syntax on any file or folder.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
-                <span class="feature__name">Upload from link</span>
-                <span class="feature__desc">Paste a URL and the server fetches it, even after the tab closes.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
-                <span class="feature__name">Trash with restore</span>
-                <span class="feature__desc">Nothing is gone until you empty it.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
-                <span class="feature__name">One password</span>
-                <span class="feature__desc">Remembered per device, with a phone layout.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Campfire
-           ================================================================== -->
-      <section id="campfire">
-        <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-campfire"/></svg>
-          Campfire <span class="section-title__sub">Comic Reader</span>
-        </h2>
-
-        <div class="card featured">
-          <div class="featured__banner">
-            <img class="featured__art" src="assets/campfire.svg" alt="Campfire app icon">
-            <div class="featured__heading">
-              <p class="featured__tagline">
-                A single-user local comic reader&nbsp;🔥
-              </p>
-            </div>
-            <a class="btn btn--primary" href="https://github.com/cavecomputing/campfire"
-               target="_blank" rel="noopener" aria-label="View on GitHub: Campfire">
-              <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
-          </div>
-
-          <div class="featured__body">
-            <div class="featured__pitch">
-              <p class="prose">
-                Campfire is a lightweight, self-hosted comic reader. Drop in your archives
-                and it builds a library with covers and series, then gets out of the way
-                while you read. Pages are cached exactly as extracted, never re-encoded.
-              </p>
-              <div class="quickstart">
-                <div class="quickstart__head">
-                  <span class="quickstart__label">Quick start</span>
-                  <span class="quickstart__note">needs git + docker</span>
-                  <button class="quickstart__copy" type="button">
-                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy"/></svg>
-                    <svg class="icon icon--done" aria-hidden="true"><use href="#i-check"/></svg>
-                    <span class="quickstart__copy-label">Copy</span>
-                  </button>
-                </div>
-                <pre class="quickstart__code"><span>git clone https://github.com/cavecomputing/campfire.git</span><span>cd campfire</span><span>docker compose -f docker/compose.yml up --build</span></pre>
-              </div>
-
-              <ul class="featured__tags">
-                <li class="tag">Python</li>
-                <li class="tag">Flask</li>
-                <li class="tag">Vite</li>
-                <li class="tag">MIT</li>
-              </ul>
-            </div>
-
-            <ul class="featured__grid">
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-panels"/></svg>
-                <span class="feature__name">Every comic format</span>
-                <span class="feature__desc">CBZ, CBR, CB7, CBT, PDF, and plain folders of images.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg>
-                <span class="feature__name">Series &amp; library</span>
-                <span class="feature__desc">Covers, search, and series grouped together.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>
-                <span class="feature__name">Reader gestures</span>
-                <span class="feature__desc">Swipe, tap, and pinch to zoom.</span>
-              </li>
-              <li class="feature">
-                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-                <span class="feature__name">Self-hosted</span>
-                <span class="feature__desc">Your library stays in one folder on your machine.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           NanoBear system prompts
-           ================================================================== -->
-      <section id="nanobear">
-        <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-bear"/></svg>
-          NanoBear <span class="section-title__sub">System Prompts</span>
-        </h2>
-
-        <div class="card nanobear">
-          <div class="featured__banner">
-            <img class="featured__art" src="assets/nanobear.png" alt="NanoBear logo">
-            <div class="featured__heading">
-              <p class="featured__tagline">
-                Two system prompts: one to play the scene, one to read it
-              </p>
-            </div>
-            <a class="btn btn--primary" href="https://github.com/cavecomputing/nanobear"
-               target="_blank" rel="noopener" aria-label="View on GitHub: NanoBear">
-              <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
-          </div>
-
-          <div class="variants">
-            <article class="variant">
-              <div class="variant__head">
-                <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
-                <h3 class="variant__name">NanoBear</h3>
-              </div>
-              <p class="prose">
-                The base prompt. The model plays <code>{{char}}</code> and the side cast
-                and leaves you to yourself. Characters act on their own goals and only
-                know what they have witnessed or could plausibly deduce. Small enough to
-                leave the context window for the story.
-              </p>
-              <dl class="spec">
-                <dt>Narrates</dt>
-                <dd><code>{{char}}</code> and side characters</dd>
-                <dt>Response</dt>
-                <dd>1&ndash;2 paragraphs, show-don&rsquo;t-tell</dd>
-              </dl>
-              <ul class="variant__tags">
-                <li class="tag">Roleplay</li>
-                <li class="tag">Compact</li>
-              </ul>
-            </article>
-
-            <article class="variant">
-              <div class="variant__head">
-                <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-                <h3 class="variant__name">NanoBear Author</h3>
-              </div>
-              <p class="prose">
-                For when you would rather read than play. Your input is treated as stage
-                direction instead of a turn, and the model writes the whole scene in third
-                person, <code>{{user}}</code> included. Heavier than the base prompt, and
-                carries a blocklist of prose habits it is told to drop.
-              </p>
-              <dl class="spec">
-                <dt>Narrates</dt>
-                <dd>Every character, <code>{{user}}</code> included</dd>
-                <dt>Response</dt>
-                <dd>250&ndash;400 words, YA-novel prose</dd>
-              </dl>
-              <ul class="variant__tags">
-                <li class="tag">Story</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="variants__foot">
-            <ul class="variant__tags">
-              <li class="tag">CC BY 4.0</li>
-            </ul>
-          </div>
-        </div>
+          <ul class="app-row__tags">
+            <li class="tag">Fine-tuning</li>
+            <li class="tag">Public domain</li>
+            <li class="tag">CC0-1.0</li>
+          </ul>
+          <a class="btn btn--ghost" href="https://github.com/cavecomputing/eldritch-text-corpus"
+             target="_blank" rel="noopener" aria-label="View on GitHub: Eldritch Text Corpus">GitHub</a>
+        </li>
+        </ul>
       </section>
 
       <!-- ==================================================================
@@ -1531,61 +1084,15 @@
            ================================================================== -->
       <section id="characters">
         <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-bear"/></svg>
           Characters <span class="section-title__sub">Character Card v2 Compliant</span>
         </h2>
-
         <!-- Populated at runtime from /characters via the GitHub Contents API — see script below. -->
         <div class="char-grid" id="char-grid" aria-live="polite" aria-busy="true">
           <div class="char-card char-card--skeleton" aria-hidden="true"></div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Eldritch Text Corpus
-           ================================================================== -->
-      <section id="corpus">
-        <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
-          Eldritch Text Corpus <span class="section-title__sub">Training Dataset</span>
-        </h2>
-
-        <div class="card featured">
-          <div class="featured__banner">
-            <img class="featured__art" src="assets/eldritch.png" alt="Eldritch Text Corpus logo">
-            <div class="featured__heading">
-              <p class="featured__tagline">
-                Public-domain horror, pruned down to the parts worth training on
-              </p>
-            </div>
-            <a class="btn btn--primary" href="https://github.com/cavecomputing/eldritch-text-corpus"
-               target="_blank" rel="noopener" aria-label="View on GitHub: Eldritch Text Corpus">
-              <svg class="icon icon--solid" aria-hidden="true"><use href="#i-github"/></svg>
-              View on GitHub
-            </a>
-          </div>
-
-          <div class="corpus__body">
-            <p class="prose">
-              Public-domain horror fiction, edited down and compiled into text files
-              meant as a springboard for fine-tuning. Rambling digressions, repetitive
-              stretches, and anything that wanders off from the story get cut, so what
-              is left is prose a model can actually learn voice and atmosphere from.
-            </p>
-            <p class="prose">
-              The weighting leans eldritch &mdash; Lovecraft, Blackwood, and the company
-              they keep. Other authors are not ruled out; anything that holds up under
-              the same pruning can go in.
-            </p>
-
-            <ul class="featured__tags">
-              <li class="tag">Fine-tuning</li>
-              <li class="tag">Public domain</li>
-              <li class="tag">CC0-1.0</li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- ====================================================================
@@ -1593,14 +1100,12 @@
          ==================================================================== -->
     <footer class="colophon">
       <span class="colophon__left">
-        <svg class="icon" aria-hidden="true"><use href="#i-campfire"/></svg>
         © <span id="year">2026</span> cavecomputing
       </span>
       <span class="colophon__right">
         Made with <svg class="icon" role="img" aria-label="a bear"><use href="#i-bear"/></svg> and love
       </span>
     </footer>
-
   </div>
 
   <script>
@@ -1616,61 +1121,6 @@
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
     })();
-
-    // Copy a card's quick-start commands. The "$" prompts are ::before content and the
-    // trailing hint is an <i>, so neither ends up in the copied text.
-    Array.prototype.forEach.call(document.querySelectorAll('.quickstart'), function (box) {
-      var btn = box.querySelector('.quickstart__copy');
-      var pre = box.querySelector('.quickstart__code');
-      if (!btn || !pre) return;
-
-      var label = btn.querySelector('.quickstart__copy-label');
-      var idle = label.textContent;
-      var timer;
-
-      function commands() {
-        return Array.prototype.map.call(pre.querySelectorAll('span'), function (line) {
-          var copy = line.cloneNode(true);
-          Array.prototype.forEach.call(copy.querySelectorAll('i'), function (hint) {
-            hint.remove();
-          });
-          return copy.textContent.trim();
-        }).join('\n');
-      }
-
-      function legacyCopy(text) {
-        var box = document.createElement('textarea');
-        box.value = text;
-        box.setAttribute('readonly', '');
-        box.style.cssText = 'position:absolute;left:-9999px;top:0';
-        document.body.appendChild(box);
-        box.select();
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(box);
-        return ok;
-      }
-
-      function report(ok) {
-        clearTimeout(timer);
-        btn.classList.toggle('is-copied', ok);
-        label.textContent = ok ? 'Copied' : 'Press \u2318C';
-        timer = setTimeout(function () {
-          btn.classList.remove('is-copied');
-          label.textContent = idle;
-        }, 2000);
-      }
-
-      btn.addEventListener('click', function () {
-        var text = commands();
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () { report(true); },
-                                                   function () { report(legacyCopy(text)); });
-        } else {
-          report(legacyCopy(text));
-        }
-      });
-    });
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
@@ -1800,6 +1250,5 @@
         });
     })();
   </script>
-
 </body>
 </html>
