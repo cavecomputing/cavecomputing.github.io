@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>cavecomputing</title>
-  <meta name="description" content="Small single-user apps (Cozy for AI roleplay, Imgy for images, Binny for files, Campfire for comics, Dovetail for text), the NanoBear system prompts, the Eldritch Text Corpus, and V2 character cards. Projects by GrizzyBurr.">
+  <meta name="description" content="Cozy for AI roleplay, the NanoBear prompt preset, the Dovetail text editor, and V2 character cards. Projects by GrizzyBurr.">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="assets/favicon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="cavecomputing — projects by GrizzyBurr">
-  <meta property="og:description" content="Cozy, Imgy, Binny, Campfire, Dovetail, the NanoBear system prompts, and V2 character cards.">
+  <meta property="og:description" content="Cozy, NanoBear, Dovetail, and V2 character cards.">
   <meta property="og:image" content="assets/cover-web.jpg">
 
   <!-- Avoid a flash of the wrong theme: apply the stored choice before first paint. -->
@@ -731,6 +731,8 @@
       max-width: 200px;
     }
     .app-row .btn { flex: none; }
+    .app-row__links { display: flex; gap: var(--space-2); }
+    .app-row__art--bare { box-shadow: none; border-radius: 0; object-fit: contain; }
     .btn--ghost { border-color: var(--border); background: var(--bg-inset); color: var(--fg); }
     .btn--ghost:hover { border-color: var(--fg-subtle); }
 
@@ -747,7 +749,7 @@
       .shell__body { padding: var(--space-4) var(--space-3); gap: var(--space-4); }
       .app-row { grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
       .app-row__tags { grid-column: 2; justify-content: flex-start; max-width: none; }
-      .app-row .btn { grid-column: 2; justify-self: start; }
+      .app-row__links { grid-column: 2; justify-self: start; }
       .decor-mushrooms { display: none; }
       .placeholder { padding-right: var(--space-4); }
     }
@@ -899,8 +901,7 @@
          ==================================================================== -->
     <header class="topbar">
       <nav class="topbar__nav" aria-label="Sections">
-        <a href="#apps">Apps</a>
-        <a href="#prompts">Prompts</a>
+        <a href="#projects">Projects</a>
         <a href="#characters">Characters</a>
       </nav>
       <div class="topbar__end">
@@ -936,80 +937,53 @@
     <div class="shell__body">
 
       <!-- ==================================================================
-           Apps
+           Projects
            ================================================================== -->
-      <section id="apps">
+      <section id="projects">
         <h2 class="section-title">
           <svg class="icon" aria-hidden="true"><use href="#i-box2"/></svg>
-          Apps <span class="section-title__sub">Single-user, on your own machine</span>
+          Projects <span class="section-title__sub">Apps and prompts for roleplay and writing</span>
         </h2>
         <ul class="card app-list">
         <li class="app-row">
-          <img class="app-row__art" src="assets/cozy.svg" alt="Cozy app icon">
+          <img class="app-row__art app-row__art--bare" src="assets/cozy.svg" alt="Cozy logo">
           <div class="app-row__text">
             <div class="app-row__head">
               <h3 class="app-row__name">Cozy</h3>
-              <span class="app-row__tagline">LLM roleplay frontend</span>
+              <span class="app-row__tagline">AI roleplay app</span>
             </div>
-            <p class="prose">AI roleplay with a little Discord inspiration. Character card V2, personas, lorebooks, prompt presets, any OpenAI-style model.</p>
+            <p class="prose">AI roleplay with some Discord inspiration, built to stay out of your way. V2 character cards, swipes and branches, memory for long chats, themes, and it works on your phone. Any OpenAI-compatible API, plus Claude.</p>
           </div>
           <ul class="app-row__tags">
             <li class="tag">Python</li>
             <li class="tag">Flask</li>
             <li class="tag">Apache-2.0</li>
           </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/cozy"
-             target="_blank" rel="noopener" aria-label="View on GitHub: Cozy">GitHub</a>
+          <div class="app-row__links">
+            <a class="btn btn--ghost" href="https://github.com/cavecomputing/cozy"
+               target="_blank" rel="noopener" aria-label="View on GitHub: Cozy">GitHub</a>
+          </div>
         </li>
         <li class="app-row">
-          <img class="app-row__art" src="assets/imgy.svg" alt="Imgy app icon">
+          <img class="app-row__art app-row__art--bare" src="assets/nanobear.png" alt="NanoBear logo">
           <div class="app-row__text">
             <div class="app-row__head">
-              <h3 class="app-row__name">Imgy</h3>
-              <span class="app-row__tagline">Image and video organizer</span>
+              <h3 class="app-row__name">NanoBear</h3>
+              <span class="app-row__tagline">Roleplay prompt preset</span>
             </div>
-            <p class="prose">Tag, search, favorite, group, and rename a big folder of pictures and clips from the browser. Your files stay ordinary files.</p>
+            <p class="prose">A tiny system prompt for Cozy and SillyTavern, about 310 words. Roleplay mode hangs out with a character who has their own stuff going on; Story mode takes your input as stage direction and writes the scene for you to read.</p>
           </div>
           <ul class="app-row__tags">
-            <li class="tag">Python</li>
-            <li class="tag">Flask</li>
-            <li class="tag">Docker</li>
+            <li class="tag">v4.0</li>
+            <li class="tag">SillyTavern</li>
+            <li class="tag">CC BY 4.0</li>
           </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/imgy"
-             target="_blank" rel="noopener" aria-label="View on GitHub: Imgy">GitHub</a>
-        </li>
-        <li class="app-row">
-          <img class="app-row__art" src="assets/binny.svg" alt="Binny app icon">
-          <div class="app-row__text">
-            <div class="app-row__head">
-              <h3 class="app-row__name">Binny</h3>
-              <span class="app-row__tagline">Small file host for your own network</span>
-            </div>
-            <p class="prose">A file explorer in the browser for one person's files: folders, searchable tags, upload from link, a trash with restore. One small binary.</p>
+          <div class="app-row__links">
+            <a class="btn btn--ghost" href="https://cavecomputing.github.io/nanobear/"
+               target="_blank" rel="noopener" aria-label="Visit the NanoBear website">Website</a>
+            <a class="btn btn--ghost" href="https://github.com/cavecomputing/nanobear"
+               target="_blank" rel="noopener" aria-label="View on GitHub: NanoBear">GitHub</a>
           </div>
-          <ul class="app-row__tags">
-            <li class="tag">Go</li>
-            <li class="tag">Docker</li>
-          </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/binny"
-             target="_blank" rel="noopener" aria-label="View on GitHub: Binny">GitHub</a>
-        </li>
-        <li class="app-row">
-          <img class="app-row__art" src="assets/campfire.svg" alt="Campfire app icon">
-          <div class="app-row__text">
-            <div class="app-row__head">
-              <h3 class="app-row__name">Campfire</h3>
-              <span class="app-row__tagline">Comic library and reader</span>
-            </div>
-            <p class="prose">Upload CBZ, CBR, CB7, CBT or PDF comics, browse a library with series stacked together, and read page by page with your place remembered. One small binary.</p>
-          </div>
-          <ul class="app-row__tags">
-            <li class="tag">Go</li>
-            <li class="tag">Docker</li>
-            <li class="tag">MIT</li>
-          </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/campfire"
-             target="_blank" rel="noopener" aria-label="View on GitHub: Campfire">GitHub</a>
         </li>
         <li class="app-row">
           <img class="app-row__art" src="assets/dovetail.svg" alt="Dovetail app icon">
@@ -1025,54 +999,10 @@
             <li class="tag">Desktop</li>
             <li class="tag">MIT</li>
           </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/dovetail"
-             target="_blank" rel="noopener" aria-label="View on GitHub: Dovetail">GitHub</a>
-        </li>
-        </ul>
-      </section>
-
-      <!-- ==================================================================
-           Prompts and data
-           ================================================================== -->
-      <section id="prompts">
-        <h2 class="section-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-          Prompts and data <span class="section-title__sub">For the models themselves</span>
-        </h2>
-        <ul class="card app-list">
-        <li class="app-row">
-          <img class="app-row__art" src="assets/nanobear.png" alt="NanoBear logo">
-          <div class="app-row__text">
-            <div class="app-row__head">
-              <h3 class="app-row__name">NanoBear</h3>
-              <span class="app-row__tagline">System prompts</span>
-            </div>
-            <p class="prose">Two prompts: NanoBear plays the scene, with characters who act on their own goals and only know what they have seen. NanoBear Author writes the whole scene for you to read instead.</p>
+          <div class="app-row__links">
+            <a class="btn btn--ghost" href="https://github.com/cavecomputing/dovetail"
+               target="_blank" rel="noopener" aria-label="View on GitHub: Dovetail">GitHub</a>
           </div>
-          <ul class="app-row__tags">
-            <li class="tag">Roleplay</li>
-            <li class="tag">Story</li>
-            <li class="tag">CC BY 4.0</li>
-          </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/nanobear"
-             target="_blank" rel="noopener" aria-label="View on GitHub: NanoBear">GitHub</a>
-        </li>
-        <li class="app-row">
-          <img class="app-row__art" src="assets/eldritch.png" alt="Eldritch Text Corpus logo">
-          <div class="app-row__text">
-            <div class="app-row__head">
-              <h3 class="app-row__name">Eldritch Text Corpus</h3>
-              <span class="app-row__tagline">Training dataset</span>
-            </div>
-            <p class="prose">Public-domain horror, pruned down to the parts worth training on. Lovecraft, Blackwood, and the company they keep, with the rambling cut so a model learns voice and atmosphere.</p>
-          </div>
-          <ul class="app-row__tags">
-            <li class="tag">Fine-tuning</li>
-            <li class="tag">Public domain</li>
-            <li class="tag">CC0-1.0</li>
-          </ul>
-          <a class="btn btn--ghost" href="https://github.com/cavecomputing/eldritch-text-corpus"
-             target="_blank" rel="noopener" aria-label="View on GitHub: Eldritch Text Corpus">GitHub</a>
         </li>
         </ul>
       </section>
