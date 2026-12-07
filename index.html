@@ -375,6 +375,15 @@
 
     .hero__plate { max-width: 40rem; }
 
+    .hero__credit {
+      flex: none;
+      color: var(--hero-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-shadow: 0 1px 10px rgba(var(--hero-ink), 0.8);
+    }
+    .hero__credit a { color: var(--hero-fg); text-decoration: underline; text-underline-offset: 2px; }
+
     .hero__title {
       margin: 0;
       color: var(--hero-fg);
@@ -931,6 +940,9 @@
             Self-hosted apps, system prompts, and character cards by GrizzyBurr
           </p>
         </div>
+        <p class="hero__credit">
+          Art by <a href="https://vgen.co/Wendigold" target="_blank" rel="noopener">Wendigold</a>
+        </p>
       </div>
     </section>
 
