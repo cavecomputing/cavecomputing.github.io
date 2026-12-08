@@ -655,13 +655,15 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      height: 56px;
-      padding: 0 12px 0 16px;
+      width: 100%;
+      max-width: var(--shell-width);
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 var(--space-3);
       background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
       transition: background var(--transition);
     }
-    .topbar__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .topbar__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: -10px; }
     .topbar__nav a {
       display: inline-flex;
       align-items: center;
@@ -696,12 +698,22 @@
     .theme-toggle .icon { width: 20px; height: 20px; }
 
     /* Hero: edge to edge; the plate stays on the content column. */
-    .hero { aspect-ratio: 3 / 1; max-height: 480px; justify-content: flex-end; }
+    /* Hero: a framed picture on the content column, not edge to edge. */
+    .hero {
+      width: calc(100% - 2 * var(--space-3));
+      max-width: calc(var(--shell-width) - 2 * var(--space-3));
+      margin: 8px auto 0;
+      aspect-ratio: auto;
+      height: 380px;
+      justify-content: flex-end;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
     .hero__foot {
       width: 100%;
-      max-width: var(--shell-width);
-      margin: 0 auto;
-      padding: 0 var(--space-3) 28px;
+      padding: 0 var(--space-4) var(--space-4);
     }
 
     /* Project rows: one card, one row per project. */
@@ -745,7 +757,15 @@
     .btn--ghost { border-color: var(--border); background: var(--bg-inset); color: var(--fg); }
     .btn--ghost:hover { border-color: var(--fg-subtle); }
 
-    .colophon { color: var(--fg-muted); font-family: var(--font-mono); font-size: 0.75rem; }
+    .colophon {
+      width: 100%;
+      max-width: var(--shell-width);
+      margin: 0 auto;
+      padding-inline: var(--space-3);
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
     .colophon__right .icon { color: var(--accent-alt); }
 
     /* ==========================================================================
@@ -753,7 +773,7 @@
        ========================================================================== */
 
     @media (max-width: 760px) {
-      .hero { aspect-ratio: auto; min-height: 340px; }
+      .hero { aspect-ratio: auto; height: auto; min-height: 340px; }
       .hero__title { font-size: 1.9rem; }
       .shell__body { padding: var(--space-4) var(--space-3); gap: var(--space-4); }
       .app-row { grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
@@ -764,12 +784,13 @@
     }
     @media (max-width: 620px) {
       .topbar { height: 52px; padding-left: 8px; }
+      .topbar__nav { margin-left: 0; }
       .topbar__nav a { padding: 0 8px; }
       .icon-btn, .theme-toggle { width: 44px; height: 44px; }
       .section-title { flex-wrap: wrap; row-gap: 0.1rem; }
       .section-title__sub { flex-basis: 100%; }
       .section-title__sub::before { content: none; }
-      .hero__foot { padding-bottom: var(--space-3); }
+      .hero__foot { flex-wrap: wrap; row-gap: var(--space-2); padding: 0 var(--space-3) var(--space-3); }
     }
   </style>
 </head>
